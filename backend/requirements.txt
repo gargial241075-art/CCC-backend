@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pydantic
+# Optional ML packages for backend/eta_model.py (built-in deterministic fallback activates if absent)
+scikit-learn
+numpy
