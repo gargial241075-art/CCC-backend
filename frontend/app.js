@@ -1,3 +1,6 @@
+const API_BASE = "https://ccc-backend-43m1.onrender.com";
+const WS_BASE = "wss://ccc-backend-43m1.onrender.com";
+
 (() => {
   'use strict';
 
@@ -1586,8 +1589,8 @@
         <div class="menu-img-wrap">
           <img class="menu-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
           ${soldOut
-            ? '<span class="img-soldout-badge">Sold Out</span>'
-            : `<span class="img-prep-badge">⏱ ${escapeHtml(prepBadgeLabel)}</span>`}
+        ? '<span class="img-soldout-badge">Sold Out</span>'
+        : `<span class="img-prep-badge">⏱ ${escapeHtml(prepBadgeLabel)}</span>`}
           ${!soldOut && item.bestseller ? '<span class="bestseller-tag">★ Top</span>' : ''}
         </div>
         <div class="menu-info">
@@ -2179,13 +2182,13 @@
         </div>
         <div class="batch-cards-list">
           ${batchEntries.map((entry) => {
-            const tokenWord = entry.tokens.length === 1 ? 'Token' : 'Tokens';
-            return `
+        const tokenWord = entry.tokens.length === 1 ? 'Token' : 'Tokens';
+        return `
               <div class="batch-item-card">
                 Batch Alert: Make <strong>${entry.totalQty}x ${escapeHtml(entry.name)}</strong> together (${tokenWord} ${escapeHtml(entry.tokens.join(', '))})
               </div>
             `;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     }
@@ -2256,17 +2259,17 @@
 
       const swapPillHtml = order.swapOffer && order.status !== 'cancelled'
         ? (order.swapOffer.status === 'accepted'
-            ? '<span class="k-swap-status-pill is-accepted">✓ Swap Accepted • Meet at Counter</span>'
-            : (order.swapOffer.status === 'pending'
-                ? `<span class="k-swap-status-pill">⚠️ Swap Offered: "${escapeHtml(order.swapOffer.message)}"</span>`
-                : ''))
+          ? '<span class="k-swap-status-pill is-accepted">✓ Swap Accepted • Meet at Counter</span>'
+          : (order.swapOffer.status === 'pending'
+            ? `<span class="k-swap-status-pill">⚠️ Swap Offered: "${escapeHtml(order.swapOffer.message)}"</span>`
+            : ''))
         : '';
 
       const scheduleBadgeHtml = order.rescheduledAt
         ? `<span class="k-reschedule-badge">🔁 Rescheduled to ${escapeHtml(order.scheduledLabel)}${order.rescheduleNote ? `<span class="k-reschedule-note">"${escapeHtml(order.rescheduleNote)}"</span>` : ''}</span>`
         : (order.scheduledSlotId
-            ? `<span class="k-schedule-badge">⏰ ${escapeHtml(order.scheduledLabel)} • Start ${escapeHtml(formatClock12(order.kitchenStartAt))}</span>`
-            : '');
+          ? `<span class="k-schedule-badge">⏰ ${escapeHtml(order.scheduledLabel)} • Start ${escapeHtml(formatClock12(order.kitchenStartAt))}</span>`
+          : '');
 
       return `
         <article class="kitchen-card k-${order.status}">
@@ -2282,8 +2285,8 @@
                 ${scheduleBadgeHtml}
                 ${swapPillHtml}
                 ${order.isGroupOrder && Array.isArray(order.memberSubtotals) && order.memberSubtotals.length > 0
-                  ? `<span class="k-group-badge">GROUP ORDER (${order.memberSubtotals.length} Members)</span>`
-                  : ''}
+          ? `<span class="k-group-badge">GROUP ORDER (${order.memberSubtotals.length} Members)</span>`
+          : ''}
               </div>
               <div class="k-badges-right">
                 ${payBadge}
@@ -2298,7 +2301,7 @@
 
             <div class="k-items-list">
               ${order.isGroupOrder && Array.isArray(order.memberSubtotals) && order.memberSubtotals.length > 0
-                ? order.memberSubtotals.map((m) => `
+          ? order.memberSubtotals.map((m) => `
                   <div class="k-member-group">
                     <div class="k-member-head">
                       <span>${escapeHtml(m.name)}</span>
@@ -2312,7 +2315,7 @@
                     `).join('')}
                   </div>
                 `).join('')
-                : order.items.map((item) => `
+          : order.items.map((item) => `
                   <div class="k-item-line">
                     <span><span class="k-item-qty">${item.qty}×</span> ${escapeHtml(item.name)}</span>
                     <span style="font-size:0.82rem;color:#5F6672;">₹${item.price * item.qty}</span>
@@ -2935,8 +2938,8 @@
       inGroup
         ? `Combined Group Token ${newOrder.tokenNumber} sent to Kitchen!`
         : (paymentMethod === 'upi'
-            ? `Token ${newOrder.tokenNumber} sent directly to Kitchen!`
-            : `Token ${newOrder.tokenNumber} generated! Express Code: ${newOrder.cashCode}`),
+          ? `Token ${newOrder.tokenNumber} sent directly to Kitchen!`
+          : `Token ${newOrder.tokenNumber} generated! Express Code: ${newOrder.cashCode}`),
       'ready'
     );
   }
