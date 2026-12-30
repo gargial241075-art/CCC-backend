@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chilly Chills Cafe • Smart Canteen & Live Token System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dual-View Mode Switcher Top Bar (Owner Pitch Control) -->
+  <header class="mode-bar" role="banner">
+    <div class="mode-bar-inner">
+      <div class="mode-brand-mini" aria-hidden="true">
+        <span class="chili-dot">🌶️</span>
+        <span class="mini-title">Chilly Chills</span>
+      </div>
+
+      <div class="view-pill-toggle" role="tablist" aria-label="Demo View Switcher">
+        <button
+          id="tabStudentView"
+          class="view-pill-btn active"
+          role="tab"
+          aria-selected="true"
+          data-view="student"
+          type="button"
+        >
+          <span class="pill-icon">📱</span>
+          <span>Student</span>
+        </button>
+        <button
+          id="tabKitchenView"
+          class="view-pill-btn"
+          role="tab"
+          aria-selected="false"
+          data-view="kitchen"
+          type="button"
+        >
+          <span class="pill-icon">👨‍🍳</span>
+          <span>Kitchen</span>
+          <span id="kitchenActiveBadge" class="kitchen-badge" hidden>0</span>
+        </button>
+        <button
+          id="tabAnalyticsView"
+          class="view-pill-btn"
+          role="tab"
+          aria-selected="false"
+          data-view="analytics"
+          type="button"
+        >
+          <span class="pill-icon">📊</span>
+          <span>Analytics</span>
+        </button>
+        <button
+          id="tabStockView"
+          class="view-pill-btn"
+          role="tab"
+          aria-selected="false"
+          data-view="stock"
+          type="button"
+        >
+          <span class="pill-icon">📦</span>
+          <span>Stock</span>
+          <span id="stockLowBadge" class="stock-low-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <div class="sync-status" title="Changes sync instantly between Student & Kitchen views">
+        <span class="sync-pulse"></span>
+        <span class="sync-text">Live Sync</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- VIEW 1: STUDENT ORDER & LIVE TOKEN VIEW -->
+  <main id="studentView" class="student-view">
+    <!-- Brand Hero Header & Table Badge -->
+    <section class="student-hero">
+      <div class="hero-top-row">
+        <div class="brand-lockup">
+          <div class="brand-badge">🌶️</div>
+          <div>
+            <h1 class="brand-name">CHILLY CHILLS CAFE</h1>
+            <p class="brand-tagline">Seat Order • Live Token</p>
+          </div>
+        </div>
+        <button id="tableBadgeBtn" class="table-badge-btn" type="button" aria-label="Select Table Number">
+          <span class="table-badge-label">SEAT</span>
+          <span id="tableBadgeValue" class="table-badge-value">Table #04 ▾</span>
+        </button>
+      </div>
+
+      <!-- Quick Value Pill Strip -->
+      <div class="zero-rush-strip">
+        <span>⚡ No Queue</span>
+        <span>•</span>
+        <span>🧾 No Slips</span>
+        <span>•</span>
+        <span>🔔 Live Alerts</span>
+      </div>
+    </section>
+
+    <!-- Group Cart ("Buddy Run") Banner & Live Panel -->
+    <section id="groupCartBanner" class="group-cart-banner" aria-live="polite">
+      <!-- Idle State: Start or Join -->
+      <div id="groupIdleBar" class="group-idle-bar">
+        <span class="group-idle-label">👥 Buddy Run</span>
+        <div class="group-idle-btns">
+          <button id="startGroupCartBtn" class="btn-group-start" type="button">
+            + Create
+          </button>
+          <button id="openJoinGroupBtn" class="btn-group-join" type="button">
+            # Join
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Group Cart Panel -->
+      <div id="groupActivePanel" class="group-active-panel" hidden>
+        <div class="group-panel-top">
+          <div class="group-panel-title-wrap">
+            <span class="group-live-dot"></span>
+            <strong id="groupPanelTitle">Buddy Run</strong>
+            <span id="groupCodeBadge" class="group-code-badge">CODE 0000</span>
+          </div>
+          <div class="group-top-actions">
+            <button id="toggleGroupShareBtn" class="group-link-btn" type="button" aria-expanded="true">
+              Share QR
+            </button>
+            <button id="leaveGroupBtn" class="group-leave-btn" type="button">Leave</button>
+          </div>
+        </div>
+
+        <!-- Group Share Box (Code + Link + QR) -->
+        <div id="groupShareBox" class="group-share-box">
+          <div class="group-qr-wrap">
+            <img id="groupShareQrImg" class="group-share-qr-img" alt="Group Cart Join QR Code" width="112" height="112" />
+          </div>
+          <div class="group-share-info">
+            <div class="group-share-code-line">
+              <span>Join Code:</span>
+              <strong id="groupShareCodeBig" class="group-share-code-big">0000</strong>
+            </div>
+            <div class="group-share-link-row">
+              <input id="groupShareLinkInput" class="group-share-link-input" type="text" readonly aria-label="Shareable Group Cart Link" />
+              <button id="copyGroupLinkBtn" class="btn-copy-group-link" type="button">Copy Link</button>
+            </div>
+            <p class="group-share-hint">Scan QR or share link to join.</p>
+          </div>
+        </div>
+
+        <!-- Members Strip -->
+        <div id="groupMembersStrip" class="group-members-strip"></div>
+
+        <!-- Ready Toggle & Host Lock/Place Controls -->
+        <div class="group-panel-actions">
+          <button id="groupReadyToggleBtn" class="btn-group-ready" type="button">
+            I'm Done / Ready
+          </button>
+          <button id="hostLockOrderBtn" class="btn-host-lock" type="button" hidden>
+            🔒 Lock &amp; Place Group Order
+          </button>
+          <span id="groupMemberWaitNote" class="group-member-wait-note" hidden></span>
+        </div>
+        <div id="groupLockedBar" class="group-locked-bar" hidden>
+          <span>🔒 Cart locked for checkout</span>
+          <button id="hostUnlockCartBtn" class="group-link-btn" type="button" hidden>Unlock Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Token Mini Pill (shown when token tracker is collapsed or user is ordering again) -->
+    <div id="activeTokenMiniBar" class="active-token-mini" hidden>
+      <button id="openActiveTokenBtn" class="active-token-mini-btn" type="button">
+        <div class="mini-token-left">
+          <span id="miniTokenDot" class="mini-status-dot"></span>
+          <span id="miniTokenText">Token #CC-108 • Preparing</span>
+        </div>
+        <span class="mini-token-cta">Track Live →</span>
+      </button>
+    </div>
+
+    <!-- Live Digital Slip & Token Tracker Card (Shown after order or when toggled) -->
+    <section id="liveTokenSection" class="live-token-section" hidden aria-live="polite">
+      <div id="liveTokenCard" class="live-token-card status-placed">
+        <div class="token-card-header">
+          <div>
+            <span class="token-kicker">LIVE DIGITAL TOKEN</span>
+            <div class="token-number-row">
+              <h2 id="tokenNumberDisplay" class="token-number">#CC-108</h2>
+              <span id="tokenPaymentBadge" class="payment-status-pill paid">PAID UPI</span>
+              <span id="tokenGroupBadge" class="token-group-badge" hidden>GROUP ORDER</span>
+            </div>
+          </div>
+          <div class="token-seat-meta">
+            <span id="tokenTableDisplay" class="token-table-pill">Table #04</span>
+            <span id="tokenTimeDisplay" class="token-time">Just now</span>
+          </div>
+        </div>
+
+        <!-- Cancelled Order Banner (visible when cancelled) -->
+        <div id="tokenCancelledBanner" class="token-cancelled-banner" hidden>
+          <span class="cancelled-icon">✕</span>
+          <div>
+            <strong id="tokenCancelledTitle">Order Cancelled (Non-Refundable)</strong>
+            <p id="tokenCancelledSub">Kitchen notified</p>
+          </div>
+        </div>
+
+        <!-- Kitchen Out-of-Stock Swap Offer Banner (student action required) -->
+        <div id="tokenSwapBanner" class="token-swap-banner" hidden>
+          <div class="swap-banner-top">
+            <span class="swap-banner-icon">⚠️</span>
+            <div>
+              <strong>Kitchen Stockout • Swap Offer</strong>
+              <p id="tokenSwapMessage" class="swap-banner-msg"></p>
+            </div>
+          </div>
+          <div class="swap-banner-actions">
+            <button id="acceptSwapBtn" class="btn-accept-swap" type="button">
+              Accept Swap / Meet at Counter
+            </button>
+            <button id="cancelRefundBtn" class="btn-cancel-refund" type="button">
+              Cancel (Refund Eligible)
+            </button>
+          </div>
+        </div>
+
+        <!-- Ready Alert Banner (visible when ready) -->
+        <div id="tokenReadyAlert" class="token-ready-alert" hidden>
+          <span class="ready-bell">🔔</span>
+          <div>
+            <strong>READY FOR PICKUP!</strong>
+            <p id="readyAlertSub">Collect Token #CC-108 at the Pickup Counter</p>
+          </div>
+        </div>
+
+        <!-- Fast-Track Cash Banner (visible if cash) -->
+        <div id="tokenCashAlert" class="token-cash-alert" hidden>
+          <div>
+            <span class="cash-code-label">EXPRESS COUNTER CODE</span>
+            <strong id="tokenCashCode" class="cash-code-val">4829</strong>
+          </div>
+          <p class="cash-code-note">Show this 4-digit code at Cash Express Counter (5-sec payment, no line).</p>
+        </div>
+
+        <!-- Scheduled Break Banner (visible if scheduled/reverse order) -->
+        <div id="tokenScheduleBanner" class="token-schedule-banner" hidden>
+          <span class="schedule-banner-icon">⏰</span>
+          <div>
+            <strong id="tokenScheduleHeadline">Scheduled for 11:30 AM (Break 1)</strong>
+            <p id="tokenScheduleCountdown" class="schedule-countdown-text">Calculating countdown…</p>
+            <p id="tokenRescheduleNoteDisplay" class="token-reschedule-note" hidden></p>
+          </div>
+        </div>
+
+        <!-- 3-Step Live Progress Bar -->
+        <div class="progress-tracker" aria-label="Order Progress">
+          <div id="step1" class="progress-step completed">
+            <div class="step-icon">✅</div>
+            <div class="step-content">
+              <div class="step-title">Sent to Kitchen</div>
+              <div class="step-sub">No paper slip</div>
+            </div>
+          </div>
+
+          <div id="step2" class="progress-step">
+            <div class="step-icon">👨‍🍳</div>
+            <div class="step-content">
+              <div class="step-title">Preparing Food</div>
+              <div id="step2Sub" class="step-sub">Freshly made</div>
+            </div>
+          </div>
+
+          <div id="step3" class="progress-step">
+            <div class="step-icon">🔔</div>
+            <div class="step-content">
+              <div id="step3Title" class="step-title">READY FOR PICKUP! Collect Token #CC-108 at Counter</div>
+              <div id="step3Sub" class="step-sub">We’ll highlight your token here as soon as it’s ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paid Digital Receipt Details -->
+        <details class="digital-receipt" open>
+          <summary class="receipt-summary">
+            <span>🧾 Digital Receipt • <span id="receiptStudentName">Student</span></span>
+            <span id="receiptTotalAmount" class="receipt-total">₹0</span>
+          </summary>
+          <div id="receiptItemsList" class="receipt-items"></div>
+        </details>
+
+        <!-- Action Row -->
+        <div class="token-actions-row">
+          <button id="orderMoreBtn" class="btn-secondary-outline" type="button">+ Order More</button>
+          <button id="splitBillToggleBtn" class="btn-split-bill" type="button" aria-expanded="false" aria-controls="splitBillPanel">
+            Split Bill
+          </button>
+          <button id="rescheduleTokenBtn" class="btn-reschedule-token" type="button">
+            🔁 Reschedule
+          </button>
+          <button id="cancelTokenBtn" class="btn-cancel-token" type="button">
+            ✕ Cancel
+          </button>
+          <button id="pitchKitchenJumpBtn" class="btn-pitch-hint" type="button">
+            Kitchen Board →
+          </button>
+        </div>
+
+        <!-- Inline Split Bill with UPI QR Panel -->
+        <div id="splitBillPanel" class="split-bill-panel" hidden>
+          <div class="split-bill-head">
+            <strong>Split the Bill via UPI</strong>
+            <span id="splitTotalRef" class="split-total-ref">Total ₹0</span>
+          </div>
+
+          <!-- Split Mode Toggle (only shown for Group Orders with memberSubtotals) -->
+          <div id="splitModeToggle" class="split-mode-toggle" hidden>
+            <button id="splitModeEqualBtn" class="split-mode-btn active" type="button">Equal Split</button>
+            <button id="splitModeExactBtn" class="split-mode-btn" type="button">Exact Person-Wise Split</button>
+          </div>
+
+          <div class="split-bill-controls">
+            <div id="splitFriendsField" class="split-field">
+              <label for="splitFriendsCount">Number of Friends</label>
+              <div class="split-stepper">
+                <button id="splitFriendsDecBtn" type="button" aria-label="Decrease friends">−</button>
+                <span id="splitFriendsCount">2</span>
+                <button id="splitFriendsIncBtn" type="button" aria-label="Increase friends">+</button>
+              </div>
+            </div>
+            <div class="split-field split-upi-field">
+              <label for="splitUpiInput">Your UPI ID</label>
+              <input
+                id="splitUpiInput"
+                type="text"
+                placeholder="name@ybl"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+
+          <!-- Exact Person-Wise Selector (shown in Exact mode) -->
+          <div id="splitExactMembersList" class="split-exact-members" hidden></div>
+
+          <div class="split-result-box">
+            <div id="splitPerPersonLabel" class="split-per-person">
+              Each friend pays: <strong id="splitPerPersonText">₹0.00</strong>
+            </div>
+            <div id="splitQrContainer" class="split-qr-container">
+              <p id="splitQrHint" class="split-qr-hint">Enter your UPI ID (e.g., <code>name@ybl</code>) to generate a scannable QR code.</p>
+              <img id="splitQrImg" class="split-qr-img" alt="UPI Split Bill QR Code" width="160" height="160" hidden />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Token Switcher if student placed multiple orders in demo -->
+      <div id="studentTokenSwitcher" class="student-token-switcher" hidden></div>
+    </section>
+
+    <!-- One-Tap "Reorder My Usual" Card (shown when a previous order exists) -->
+    <section id="reorderUsualCard" class="reorder-usual-card" hidden aria-label="Reorder My Usual">
+      <div class="reorder-usual-info">
+        <div class="reorder-usual-top">
+          <span class="reorder-kicker">🔁 MY USUAL</span>
+          <strong id="reorderUsualTotal" class="reorder-total-pill">₹0</strong>
+        </div>
+        <p id="reorderUsualSummary" class="reorder-usual-summary"></p>
+      </div>
+      <button id="reorderUsualBtn" class="btn-reorder-tap" type="button">
+        Order Again →
+      </button>
+    </section>
+
+    <!-- Menu Explorer Section -->
+    <section id="menuSection" class="menu-section">
+      <!-- Search Bar -->
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="menuSearchInput"
+          class="menu-search-input"
+          type="search"
+          placeholder="Search Maggi, Chai, Momos..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="clear-search-btn" type="button" hidden aria-label="Clear search">✕</button>
+      </div>
+
+      <!-- Campus Mood Craving Filter & Time-Based Smart Suggestion -->
+      <div class="mood-section">
+        <div class="mood-header-row">
+          <span class="mood-section-label">Mood</span>
+          <span id="timeSuggestionPill" class="time-suggestion-pill" hidden></span>
+        </div>
+        <div id="moodFilterTabs" class="mood-tabs" role="tablist" aria-label="Mood Craving Filters"></div>
+      </div>
+
+      <!-- Sticky Category Filter Tabs -->
+      <nav class="category-tabs-wrap" aria-label="Menu Categories">
+        <div id="categoryTabs" class="category-tabs" role="tablist"></div>
+      </nav>
+
+      <!-- Menu Items Grid / List -->
+      <div id="menuListContainer" class="menu-list-container"></div>
+    </section>
+
+    <!-- Sticky Bottom Cart Bar -->
+    <div id="stickyCartBar" class="sticky-cart-bar" hidden>
+      <div id="stickyGroupNamesStrip" class="sticky-group-names-strip" hidden></div>
+      <div class="sticky-cart-inner">
+        <div class="cart-summary-info">
+          <span id="cartCountLabel" class="cart-count-label">0 Items</span>
+          <span id="cartTotalLabel" class="cart-total-label">₹0</span>
+        </div>
+        <button id="openCheckoutBtn" class="btn-checkout-cta" type="button">
+          <span id="openCheckoutBtnText">Checkout</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: KITCHEN & COUNTER LIVE BOARD -->
+  <section id="kitchenView" class="kitchen-view" hidden>
+    <!-- Live Pickup Display Strip -->
+    <div class="pickup-display-strip" aria-live="polite">
+      <div class="pickup-strip-label">
+        <span class="pickup-bell">🔔</span>
+        <span>NOW SERVING TOKENS:</span>
+      </div>
+      <div id="nowServingTokens" class="now-serving-tokens">
+        <span class="no-serving-text">No ready tokens right now</span>
+      </div>
+    </div>
+
+    <!-- Kitchen Header & Controls -->
+    <div class="kitchen-header">
+      <div>
+        <h2 class="kitchen-title">Kitchen Board</h2>
+        <p class="kitchen-subtitle">Live queue • Tap to notify</p>
+      </div>
+      <div class="kitchen-controls">
+        <button id="openQrGeneratorBtn" class="btn-kitchen-util btn-qr-tool" type="button">
+          🖨️ Table QR Codes
+        </button>
+        <button id="soundToggleBtn" class="btn-kitchen-util" type="button" aria-pressed="true">
+          🔔 Sound On
+        </button>
+        <button id="resetDemoBtn" class="btn-kitchen-util btn-reset" type="button">
+          ↺ Reset Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- Kitchen Stats & Filter Tabs -->
+    <div class="kitchen-stats-bar">
+      <button class="kitchen-filter-pill active" data-filter="active" type="button">
+        Active Orders <span id="statActiveCount" class="stat-num">0</span>
+      </button>
+      <button class="kitchen-filter-pill" data-filter="placed" type="button">
+        New / Paid <span id="statPlacedCount" class="stat-num">0</span>
+      </button>
+      <button class="kitchen-filter-pill" data-filter="preparing" type="button">
+        Preparing <span id="statPreparingCount" class="stat-num">0</span>
+      </button>
+      <button class="kitchen-filter-pill" data-filter="ready" type="button">
+        Ready <span id="statReadyCount" class="stat-num">0</span>
+      </button>
+      <button class="kitchen-filter-pill" data-filter="collected" type="button">
+        Completed <span id="statCollectedCount" class="stat-num">0</span>
+      </button>
+      <button class="kitchen-filter-pill" data-filter="cancelled" type="button">
+        Cancelled <span id="statCancelledCount" class="stat-num">0</span>
+      </button>
+    </div>
+
+    <!-- Low Stock Alert Banner (shown when >= 1 item <= lowThreshold) -->
+    <div id="kitchenLowStockBanner" class="kitchen-low-stock-banner" hidden aria-live="polite"></div>
+
+    <!-- Smart Batching Alert Banner -->
+    <div id="kitchenBatchAlert" class="kitchen-batch-alert" hidden aria-live="polite"></div>
+
+    <!-- Kitchen Order Cards Grid -->
+    <div id="kitchenOrdersGrid" class="kitchen-orders-grid"></div>
+  </section>
+
+  <!-- VIEW 3: DEMAND FORECASTING & WASTAGE REDUCTION ANALYTICS -->
+  <section id="analyticsView" class="analytics-view" hidden>
+    <div class="analytics-header">
+      <div>
+        <h2 class="analytics-title">Analytics</h2>
+        <p class="analytics-subtitle">Peak demand &amp; wastage insights</p>
+      </div>
+      <div class="analytics-peak-pill">
+        <span>Peak:</span>
+        <strong>1:00–2:30 PM</strong>
+      </div>
+    </div>
+
+    <div class="analytics-grid">
+      <!-- Hourly Demand Bar Chart -->
+      <article class="analytics-card analytics-chart-card">
+        <div class="analytics-card-head">
+          <div>
+            <h3 class="analytics-card-title">Hourly Demand</h3>
+            <p class="analytics-card-sub">1:00–2:30 PM peak highlighted</p>
+          </div>
+          <span class="analytics-legend-tag">Orders</span>
+        </div>
+        <div class="analytics-chart-wrap">
+          <canvas id="hourlyDemandChart" aria-label="Hourly Demand Forecast Bar Chart"></canvas>
+          <p id="chartFallbackMsg" class="chart-fallback-msg" hidden>Chart unavailable offline.</p>
+        </div>
+      </article>
+
+      <!-- Top 5 Fast-Moving Items -->
+      <article class="analytics-card">
+        <div class="analytics-card-head">
+          <div>
+            <h3 class="analytics-card-title">Top 5 Sellers</h3>
+            <p class="analytics-card-sub">Live + rush baseline</p>
+          </div>
+          <span class="analytics-live-chip">Live</span>
+        </div>
+        <ol id="topItemsList" class="top-items-list"></ol>
+      </article>
+    </div>
+
+    <!-- Restock & Wastage Alert Cards -->
+    <div class="analytics-alerts-section">
+      <h3 class="analytics-section-title">Smart Alerts</h3>
+      <div id="wastageAlertsGrid" class="wastage-alerts-grid">
+        <article class="wastage-alert-card alert-restock">
+          <div class="w-alert-top">
+            <span class="w-alert-badge">Restock</span>
+            <span class="w-alert-time">Pre 1 PM</span>
+          </div>
+          <h4 class="w-alert-title">Maggi &amp; Cold Coffee</h4>
+          <p class="w-alert-desc">2.6× lunch surge. Prep base before 12:45 PM.</p>
+        </article>
+
+        <article class="wastage-alert-card alert-wastage">
+          <div class="w-alert-top">
+            <span class="w-alert-badge">Cut Waste</span>
+            <span class="w-alert-time">Post 4:30 PM</span>
+          </div>
+          <h4 class="w-alert-title">Less Bread Prep</h4>
+          <p class="w-alert-desc">Sandwich orders drop 40%. Slice 35% less.</p>
+        </article>
+
+        <article class="wastage-alert-card alert-prep">
+          <div class="w-alert-top">
+            <span class="w-alert-badge">Snack Wave</span>
+            <span class="w-alert-time">3:30–5 PM</span>
+          </div>
+          <h4 class="w-alert-title">Chai &amp; Momos</h4>
+          <p class="w-alert-desc">Batch-prep steam trays for sub-8m waits.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: SMART INVENTORY & DEMAND-BASED STOCK MANAGEMENT -->
+  <section id="stockView" class="stock-view" hidden>
+    <div class="stock-header">
+      <div>
+        <h2 class="stock-title">📦 Stock &amp; Inventory</h2>
+        <p class="stock-subtitle">Auto-deducted • Demand restock hints</p>
+      </div>
+      <div id="stockSummaryPills" class="stock-summary-pills"></div>
+    </div>
+
+    <div id="inventoryGrid" class="inventory-grid"></div>
+  </section>
+
+  <!-- MODAL: TABLE SELECTOR -->
+  <div id="tableModalOverlay" class="modal-overlay" hidden>
+    <div class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="tableModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="tableModalTitle">Select Your Table / Pickup</h3>
+        <button id="closeTableModalBtn" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-desc">Scanning the QR at your seat auto-selects your table. You can change it anytime:</p>
+      <div id="tableGrid" class="table-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: FAST CHECKOUT DRAWER -->
+  <div id="checkoutModalOverlay" class="modal-overlay" hidden>
+    <div class="sheet-modal checkout-drawer" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="checkoutModalTitle">Checkout</h3>
+          <p class="sheet-sub">Direct to Kitchen</p>
+        </div>
+        <button id="closeCheckoutModalBtn" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="checkout-body">
+        <!-- Cart Review -->
+        <div class="checkout-section">
+          <div class="checkout-section-head">
+            <span id="checkoutSectionTitle">Your Order</span>
+            <button id="clearCartBtn" class="link-danger-btn" type="button">Clear All</button>
+          </div>
+          <div id="checkoutCartItems" class="checkout-cart-items"></div>
+          <!-- Person-wise Subtotals (shown in Group Cart mode) -->
+          <div id="checkoutMemberSubtotals" class="checkout-member-subtotals" hidden></div>
+          <div class="checkout-total-row">
+            <span id="checkoutTotalLabel">Total Payable</span>
+            <strong id="checkoutTotalAmount">₹0</strong>
+          </div>
+        </div>
+
+        <!-- Student Details -->
+        <div class="checkout-section form-grid">
+          <div class="form-field">
+            <label for="studentNameInput">Student Name <span class="req">*</span></label>
+            <input
+              id="studentNameInput"
+              type="text"
+              placeholder="e.g., Aarav Sharma"
+              maxlength="40"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="checkoutTableSelect">Table / Takeaway</label>
+            <select id="checkoutTableSelect"></select>
+          </div>
+        </div>
+
+        <!-- Schedule for Next Break (Reverse Ordering) -->
+        <div class="checkout-section schedule-section">
+          <label class="schedule-toggle-row" for="scheduleBreakToggle">
+            <span class="schedule-toggle-label">
+              <strong>⏰ Break Sync</strong>
+              <small>Zero Wait • Pre-order</small>
+            </span>
+            <input id="scheduleBreakToggle" class="schedule-toggle-input" type="checkbox" />
+            <span class="schedule-switch" aria-hidden="true"></span>
+          </label>
+
+          <div id="breakSlotsPanel" class="break-slots-panel" hidden>
+            <div id="breakSlotsGrid" class="break-slots-grid"></div>
+            <div id="reverseTimingBox" class="reverse-timing-box" hidden></div>
+          </div>
+        </div>
+
+        <!-- Payment Method Choice -->
+        <div id="checkoutPaymentSection" class="checkout-section">
+          <p id="checkoutStockError" class="checkout-stock-error" hidden role="alert"></p>
+          <div id="groupNonHostCheckoutNote" class="group-nonhost-note" hidden></div>
+          <label class="section-label">Choose Payment Mode</label>
+          <div class="payment-options">
+            <button id="payOptUpi" class="payment-option-card active" type="button" data-pay="upi">
+              <div class="pay-opt-top">
+                <span class="pay-opt-title">⚡ Instant UPI</span>
+                <span class="pay-rec-badge">Fastest</span>
+              </div>
+              <p class="pay-opt-sub">GPay • PhonePe • Paytm</p>
+            </button>
+
+            <button id="payOptCash" class="payment-option-card" type="button" data-pay="cash">
+              <div class="pay-opt-top">
+                <span class="pay-opt-title">💵 Cash Express</span>
+                <span class="pay-fast-badge">4-Digit Code</span>
+              </div>
+              <p class="pay-opt-sub">Pay at Express Window</p>
+            </button>
+          </div>
+
+          <!-- UPI QR Panel -->
+          <div id="upiPayPanel" class="payment-detail-panel upi-panel">
+            <div class="upi-qr-box">
+              <div id="upiQrSvgWrap" class="upi-qr-svg" aria-label="UPI Payment QR Code"></div>
+              <div class="upi-qr-info">
+                <span class="upi-merchant">Chilly Chills Cafe</span>
+                <span class="upi-vpa">UPI ID: <code>chillychills@upi</code></span>
+                <span class="upi-amt-pill">Pay <strong id="upiAmountText">₹0</strong></span>
+                <div class="upi-apps-row">
+                  <span>GPay</span>
+                  <span>PhonePe</span>
+                  <span>Paytm</span>
+                  <span>BHIM</span>
+                </div>
+              </div>
+            </div>
+            <button id="confirmUpiOrderBtn" class="btn-primary-action" type="button">
+              I Have Paid — Generate Token
+            </button>
+          </div>
+
+          <!-- Cash Fast-Track Panel -->
+          <div id="cashPayPanel" class="payment-detail-panel cash-panel" hidden>
+            <div class="cash-preview-box">
+              <div class="cash-preview-code-wrap">
+                <span class="cash-preview-label">YOUR FAST-TRACK CODE</span>
+                <div id="previewCashCode" class="cash-preview-code">4829</div>
+              </div>
+              <p class="cash-preview-desc">
+                Your order queues immediately. Show code <strong id="previewCashCodeInline">4829</strong> at the Express Cash window to pay <strong id="cashAmountText">₹0</strong> in 5 seconds.
+              </p>
+            </div>
+            <button id="confirmCashOrderBtn" class="btn-primary-action btn-cash-submit" type="button">
+              Confirm Fast-Track Cash Order & Get Token
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: START / JOIN GROUP CART -->
+  <div id="groupModalOverlay" class="modal-overlay" hidden>
+    <div class="sheet-modal group-modal" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="groupModalTitle">Buddy Run</h3>
+          <p id="groupModalSub" class="sheet-sub">One shared cart &amp; token</p>
+        </div>
+        <button id="closeGroupModalBtn" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="groupModalForm" class="group-modal-form">
+        <div id="groupCodeFieldWrap" class="form-field" hidden>
+          <label for="groupJoinCodeInput">4-Digit Join Code <span class="req">*</span></label>
+          <input
+            id="groupJoinCodeInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="e.g., 4821"
+            autocomplete="off"
+          />
+        </div>
+        <div class="form-field">
+          <label for="groupMemberNameInput">Your Name <span class="req">*</span></label>
+          <input
+            id="groupMemberNameInput"
+            type="text"
+            maxlength="24"
+            placeholder="e.g., Pranjal"
+            required
+          />
+        </div>
+        <p id="groupModalError" class="group-modal-error" hidden></p>
+        <button id="groupModalSubmitBtn" class="btn-primary-action" type="submit">
+          Create Group Cart &amp; Get Join Code
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM RESCHEDULE ORDER -->
+  <div id="rescheduleModalOverlay" class="modal-overlay" hidden>
+    <div class="sheet-modal reschedule-modal" role="dialog" aria-modal="true" aria-labelledby="rescheduleModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="rescheduleModalTitle">🔁 Reschedule Pickup</h3>
+          <p id="rescheduleModalSub" class="sheet-sub">Choose your custom pickup time</p>
+        </div>
+        <button id="closeRescheduleModalBtn" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="reschedule-policy-badge">
+        📅 Same-Day Only • 9:45 AM – 4:40 PM (No next-day transfers)
+      </div>
+      <div id="rescheduleClosedBanner" class="reschedule-closed-banner" hidden>
+        Rescheduling closed for today (Last reschedule: 4:40 PM).
+      </div>
+      <form id="rescheduleForm" class="group-modal-form" novalidate>
+        <div class="form-field">
+          <label for="rescheduleTimeInput">Preferred Pickup Time <span class="req">*</span></label>
+          <input id="rescheduleTimeInput" type="time" min="09:45" max="16:40" required />
+        </div>
+        <div class="form-field">
+          <label for="rescheduleNoteInput">Short Note (optional)</label>
+          <input
+            id="rescheduleNoteInput"
+            type="text"
+            maxlength="80"
+            placeholder="e.g., Stuck in lab, will pick up at 2:40 PM"
+          />
+        </div>
+        <p id="rescheduleErrorMsg" class="group-modal-error" hidden></p>
+        <div id="reschedulePreviewBox" class="reverse-timing-box" hidden></div>
+        <button id="confirmRescheduleBtn" class="btn-primary-action btn-reschedule-submit" type="submit">
+          Confirm Reschedule
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KITCHEN OUT OF STOCK / OFFER SWAP -->
+  <div id="swapOfferModalOverlay" class="modal-overlay" hidden>
+    <div class="sheet-modal swap-modal" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="swapModalTitle">⚠️ Out of Stock / Offer Swap</h3>
+          <p id="swapModalSub" class="sheet-sub">Send an alternative to the student</p>
+        </div>
+        <button id="closeSwapModalBtn" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="swapOfferForm" class="group-modal-form">
+        <div class="form-field">
+          <label for="swapMessageInput">Alternative Suggestion <span class="req">*</span></label>
+          <input
+            id="swapMessageInput"
+            type="text"
+            maxlength="120"
+            placeholder="e.g., Maggi khatam — try Veg Sandwich or Pasta?"
+            required
+          />
+        </div>
+        <button id="confirmSwapOfferBtn" class="btn-primary-action btn-reschedule-submit" type="submit">
+          Send Swap Offer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRINTABLE TABLE QR CODE GENERATOR -->
+  <div id="qrModalOverlay" class="modal-overlay qr-modal-overlay" hidden>
+    <div class="sheet-modal qr-generator-modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header qr-modal-header">
+        <div>
+          <h3 id="qrModalTitle">Table QR Codes</h3>
+          <p class="sheet-sub">Scan to auto-select seat</p>
+        </div>
+        <div class="qr-header-actions">
+          <button id="printQrCardsBtn" class="btn-print-qr" type="button">
+            🖨️ Print All QR Cards
+          </button>
+          <button id="closeQrModalBtn" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="printableQrGrid" class="printable-qr-grid"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
