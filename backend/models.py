@@ -1,4 +1,4 @@
-"""Pydantic schemas for Chilly Chills Cafe API."""
+"""Pydantic schemas for Canteenflow API."""
 
 from typing import List, Literal, Optional
 

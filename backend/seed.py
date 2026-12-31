@@ -1,4 +1,4 @@
-"""Idempotent menu seeding script for Chilly Chills Cafe.
+"""Idempotent menu seeding script for Canteenflow.
 
 Reads MENU_ITEMS from ../app.js when placed inside the frontend project folder,
 and falls back to the exact MENU_ITEMS snapshot copied from app.js otherwise.
@@ -40,7 +40,7 @@ MOOD_TAGS_BY_ID: dict[str, list[str]] = {
     "coffee-icecream": ["5-min-dash", "comfort", "study-fuel"],
 }
 
-# Exact MENU_ITEMS from Chilly Chills Cafe app.js (CCC_webstie/app.js).
+# Exact MENU_ITEMS from Canteenflow app.js (CCC_webstie/app.js).
 DEFAULT_MENU_ITEMS: list[dict] = [
     # Maggi
     {

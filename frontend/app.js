@@ -2984,7 +2984,7 @@ const WS_BASE = "wss://ccc-backend-43m1.onrender.com";
 
       return `
         <article class="qr-table-card">
-          <div class="qr-card-brand">🌶️ CHILLY CHILLS CAFE</div>
+          <div class="qr-card-brand">🌶️ Canteenflow</div>
           <div class="qr-card-table">${escapeHtml(boldLabel)}</div>
           <div class="qr-card-img-box">
             <img src="${qrImgUrl}" alt="QR Code for ${escapeHtml(table)}" width="160" height="160" />

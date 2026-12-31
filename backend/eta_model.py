@@ -1,4 +1,4 @@
-"""Lightweight ML ETA predictor for Chilly Chills Cafe.
+"""Lightweight ML ETA predictor for Canteenflow.
 
 Uses scikit-learn's RandomForestRegressor trained on a deterministic synthetic
 campus canteen dataset (300 samples) when scikit-learn and numpy are installed.

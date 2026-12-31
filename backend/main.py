@@ -557,7 +557,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Chilly Chills Cafe API",
+    title="Canteenflow API",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -576,7 +576,7 @@ app.add_middleware(
 @app.get("/health", response_model=HealthResponse)
 def health_check() -> HealthResponse:
     """Health check endpoint."""
-    return HealthResponse(status="ok", service="Chilly Chills Cafe API")
+    return HealthResponse(status="ok", service="Canteenflow API")
 
 
 @app.get("/api/menu", response_model=list[MenuItemResponse])

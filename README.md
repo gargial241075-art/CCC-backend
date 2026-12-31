@@ -1,6 +1,6 @@
-# Chilly Chills Cafe — Full-Stack Setup & Demo Guide
+# Canteenflow — Full-Stack Setup & Demo Guide
 
-Live FastAPI + SQLite + WebSocket backend connected to the **Chilly Chills Cafe** Student View & Kitchen Board frontend.
+Live FastAPI + SQLite + WebSocket backend connected to the **Canteenflow** Student View & Kitchen Board frontend.
 
 ## Folder Locations
 - **Backend API**: `c:\Users\P C C\OneDrive\Desktop\CCC backend\backend\`

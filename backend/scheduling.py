@@ -1,4 +1,4 @@
-"""Fixed break-slot scheduling helpers for Chilly Chills Cafe (IST / UTC+5:30)."""
+"""Fixed break-slot scheduling helpers for Canteenflow (IST / UTC+5:30)."""
 
 from datetime import datetime, timedelta, timezone
 import os

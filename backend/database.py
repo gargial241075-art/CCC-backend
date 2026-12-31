@@ -1,4 +1,4 @@
-"""SQLite database configuration and schema initialization for Chilly Chills Cafe."""
+"""SQLite database configuration and schema initialization for Canteenflow."""
 
 from pathlib import Path
 import sqlite3
@@ -14,7 +14,7 @@ def get_connection() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    """Create all future-ready Chilly Chills Cafe database tables if absent."""
+    """Create all future-ready Canteenflow database tables if absent."""
     conn = get_connection()
     try:
         cursor = conn.cursor()
