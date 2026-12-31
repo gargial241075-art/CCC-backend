@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chilly Chills Cafe • Smart Canteen & Live Token System</title>
+  <title>Canteenflow • Smart Canteen & Live Token System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Dual-View Mode Switcher Top Bar (Owner Pitch Control) -->
   <header class="mode-bar" role="banner">
@@ -19,48 +23,24 @@
       </div>
 
       <div class="view-pill-toggle" role="tablist" aria-label="Demo View Switcher">
-        <button
-          id="tabStudentView"
-          class="view-pill-btn active"
-          role="tab"
-          aria-selected="true"
-          data-view="student"
-          type="button"
-        >
+        <button id="tabStudentView" class="view-pill-btn active" role="tab" aria-selected="true" data-view="student"
+          type="button">
           <span class="pill-icon">📱</span>
           <span>Student</span>
         </button>
-        <button
-          id="tabKitchenView"
-          class="view-pill-btn"
-          role="tab"
-          aria-selected="false"
-          data-view="kitchen"
-          type="button"
-        >
+        <button id="tabKitchenView" class="view-pill-btn" role="tab" aria-selected="false" data-view="kitchen"
+          type="button">
           <span class="pill-icon">👨‍🍳</span>
           <span>Kitchen</span>
           <span id="kitchenActiveBadge" class="kitchen-badge" hidden>0</span>
         </button>
-        <button
-          id="tabAnalyticsView"
-          class="view-pill-btn"
-          role="tab"
-          aria-selected="false"
-          data-view="analytics"
-          type="button"
-        >
+        <button id="tabAnalyticsView" class="view-pill-btn" role="tab" aria-selected="false" data-view="analytics"
+          type="button">
           <span class="pill-icon">📊</span>
           <span>Analytics</span>
         </button>
-        <button
-          id="tabStockView"
-          class="view-pill-btn"
-          role="tab"
-          aria-selected="false"
-          data-view="stock"
-          type="button"
-        >
+        <button id="tabStockView" class="view-pill-btn" role="tab" aria-selected="false" data-view="stock"
+          type="button">
           <span class="pill-icon">📦</span>
           <span>Stock</span>
           <span id="stockLowBadge" class="stock-low-badge" hidden>0</span>
@@ -139,7 +119,8 @@
         <!-- Group Share Box (Code + Link + QR) -->
         <div id="groupShareBox" class="group-share-box">
           <div class="group-qr-wrap">
-            <img id="groupShareQrImg" class="group-share-qr-img" alt="Group Cart Join QR Code" width="112" height="112" />
+            <img id="groupShareQrImg" class="group-share-qr-img" alt="Group Cart Join QR Code" width="112"
+              height="112" />
           </div>
           <div class="group-share-info">
             <div class="group-share-code-line">
@@ -147,7 +128,8 @@
               <strong id="groupShareCodeBig" class="group-share-code-big">0000</strong>
             </div>
             <div class="group-share-link-row">
-              <input id="groupShareLinkInput" class="group-share-link-input" type="text" readonly aria-label="Shareable Group Cart Link" />
+              <input id="groupShareLinkInput" class="group-share-link-input" type="text" readonly
+                aria-label="Shareable Group Cart Link" />
               <button id="copyGroupLinkBtn" class="btn-copy-group-link" type="button">Copy Link</button>
             </div>
             <p class="group-share-hint">Scan QR or share link to join.</p>
@@ -298,7 +280,8 @@
         <!-- Action Row -->
         <div class="token-actions-row">
           <button id="orderMoreBtn" class="btn-secondary-outline" type="button">+ Order More</button>
-          <button id="splitBillToggleBtn" class="btn-split-bill" type="button" aria-expanded="false" aria-controls="splitBillPanel">
+          <button id="splitBillToggleBtn" class="btn-split-bill" type="button" aria-expanded="false"
+            aria-controls="splitBillPanel">
             Split Bill
           </button>
           <button id="rescheduleTokenBtn" class="btn-reschedule-token" type="button">
@@ -336,13 +319,7 @@
             </div>
             <div class="split-field split-upi-field">
               <label for="splitUpiInput">Your UPI ID</label>
-              <input
-                id="splitUpiInput"
-                type="text"
-                placeholder="name@ybl"
-                autocomplete="off"
-                spellcheck="false"
-              />
+              <input id="splitUpiInput" type="text" placeholder="name@ybl" autocomplete="off" spellcheck="false" />
             </div>
           </div>
 
@@ -354,7 +331,8 @@
               Each friend pays: <strong id="splitPerPersonText">₹0.00</strong>
             </div>
             <div id="splitQrContainer" class="split-qr-container">
-              <p id="splitQrHint" class="split-qr-hint">Enter your UPI ID (e.g., <code>name@ybl</code>) to generate a scannable QR code.</p>
+              <p id="splitQrHint" class="split-qr-hint">Enter your UPI ID (e.g., <code>name@ybl</code>) to generate a
+                scannable QR code.</p>
               <img id="splitQrImg" class="split-qr-img" alt="UPI Split Bill QR Code" width="160" height="160" hidden />
             </div>
           </div>
@@ -384,13 +362,8 @@
       <!-- Search Bar -->
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input
-          id="menuSearchInput"
-          class="menu-search-input"
-          type="search"
-          placeholder="Search Maggi, Chai, Momos..."
-          autocomplete="off"
-        />
+        <input id="menuSearchInput" class="menu-search-input" type="search" placeholder="Search Maggi, Chai, Momos..."
+          autocomplete="off" />
         <button id="clearSearchBtn" class="clear-search-btn" type="button" hidden aria-label="Clear search">✕</button>
       </div>
 
@@ -626,13 +599,7 @@
         <div class="checkout-section form-grid">
           <div class="form-field">
             <label for="studentNameInput">Student Name <span class="req">*</span></label>
-            <input
-              id="studentNameInput"
-              type="text"
-              placeholder="e.g., Aarav Sharma"
-              maxlength="40"
-              required
-            />
+            <input id="studentNameInput" type="text" placeholder="e.g., Aarav Sharma" maxlength="40" required />
           </div>
           <div class="form-field">
             <label for="checkoutTableSelect">Table / Takeaway</label>
@@ -709,7 +676,8 @@
                 <div id="previewCashCode" class="cash-preview-code">4829</div>
               </div>
               <p class="cash-preview-desc">
-                Your order queues immediately. Show code <strong id="previewCashCodeInline">4829</strong> at the Express Cash window to pay <strong id="cashAmountText">₹0</strong> in 5 seconds.
+                Your order queues immediately. Show code <strong id="previewCashCodeInline">4829</strong> at the Express
+                Cash window to pay <strong id="cashAmountText">₹0</strong> in 5 seconds.
               </p>
             </div>
             <button id="confirmCashOrderBtn" class="btn-primary-action btn-cash-submit" type="button">
@@ -735,24 +703,12 @@
       <form id="groupModalForm" class="group-modal-form">
         <div id="groupCodeFieldWrap" class="form-field" hidden>
           <label for="groupJoinCodeInput">4-Digit Join Code <span class="req">*</span></label>
-          <input
-            id="groupJoinCodeInput"
-            type="text"
-            inputmode="numeric"
-            maxlength="4"
-            placeholder="e.g., 4821"
-            autocomplete="off"
-          />
+          <input id="groupJoinCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="e.g., 4821"
+            autocomplete="off" />
         </div>
         <div class="form-field">
           <label for="groupMemberNameInput">Your Name <span class="req">*</span></label>
-          <input
-            id="groupMemberNameInput"
-            type="text"
-            maxlength="24"
-            placeholder="e.g., Pranjal"
-            required
-          />
+          <input id="groupMemberNameInput" type="text" maxlength="24" placeholder="e.g., Pranjal" required />
         </div>
         <p id="groupModalError" class="group-modal-error" hidden></p>
         <button id="groupModalSubmitBtn" class="btn-primary-action" type="submit">
@@ -786,12 +742,8 @@
         </div>
         <div class="form-field">
           <label for="rescheduleNoteInput">Short Note (optional)</label>
-          <input
-            id="rescheduleNoteInput"
-            type="text"
-            maxlength="80"
-            placeholder="e.g., Stuck in lab, will pick up at 2:40 PM"
-          />
+          <input id="rescheduleNoteInput" type="text" maxlength="80"
+            placeholder="e.g., Stuck in lab, will pick up at 2:40 PM" />
         </div>
         <p id="rescheduleErrorMsg" class="group-modal-error" hidden></p>
         <div id="reschedulePreviewBox" class="reverse-timing-box" hidden></div>
@@ -816,13 +768,8 @@
       <form id="swapOfferForm" class="group-modal-form">
         <div class="form-field">
           <label for="swapMessageInput">Alternative Suggestion <span class="req">*</span></label>
-          <input
-            id="swapMessageInput"
-            type="text"
-            maxlength="120"
-            placeholder="e.g., Maggi khatam — try Veg Sandwich or Pasta?"
-            required
-          />
+          <input id="swapMessageInput" type="text" maxlength="120"
+            placeholder="e.g., Maggi khatam — try Veg Sandwich or Pasta?" required />
         </div>
         <button id="confirmSwapOfferBtn" class="btn-primary-action btn-reschedule-submit" type="submit">
           Send Swap Offer
@@ -854,4 +801,5 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
